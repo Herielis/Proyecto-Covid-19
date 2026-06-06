@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Registro de Actividades</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Firebase SDK -->
+  <script type="module" src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Fractal Dot Grid Canvas -->
+  <canvas id="dotGrid"></canvas>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-ring"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- ── PANTALLA 1: SELECCIÓN DE ACTIVIDAD ── -->
+  <section id="screen-activities" class="screen active">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <h1>COVID 19</h1>
+      <p class="brand-sub">Reserva tu lugar con seguridad</p>
+    </div>
+
+    <div class="activities-grid" id="activities-grid">
+      <!-- Cards generadas por JS desde Firebase -->
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </section>
+
+  <!-- ── PANTALLA 2: FORMULARIO DE REGISTRO ── -->
+  <section id="screen-form" class="screen">
+    <button class="btn-back" id="btn-back">← Volver</button>
+
+    <div class="form-header">
+      <span class="form-activity-icon" id="form-icon">🎭</span>
+      <div>
+        <h2 id="form-activity-name">Nombre de Actividad</h2>
+        <p id="form-activity-meta" class="meta-text">Cargando...</p>
+      </div>
+    </div>
+
+    <div class="aforo-bar-wrap">
+      <div class="aforo-labels">
+        <span>Aforo disponible</span>
+        <span id="aforo-text">–</span>
+      </div>
+      <div class="aforo-bar">
+        <div class="aforo-fill" id="aforo-fill"></div>
+      </div>
+    </div>
+
+    <form id="register-form" novalidate>
+      <div class="field-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" placeholder="Ej. María García López" required />
+        <span class="field-error" id="err-nombre"></span>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="dpi">DPI</label>
+          <input type="text" id="dpi" placeholder="0000 00000 0000" maxlength="13" required />
+          <span class="field-error" id="err-dpi"></span>
+        </div>
+        <div class="field-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" placeholder="5555-5555" required />
+          <span class="field-error" id="err-telefono"></span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="domicilio">Domicilio</label>
+        <input type="text" id="domicilio" placeholder="Zona, municipio, departamento" required />
+        <span class="field-error" id="err-domicilio"></span>
+      </div>
+
+      <div class="field-group">
+        <label>Género</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="genero" value="Masculino" required />
+            <span>Masculino</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="genero" value="Femenino" />
+            <span>Femenino</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="genero" value="Prefiero no decir" />
+            <span>Prefiero no decir</span>
+          </label>
+        </div>
+        <span class="field-error" id="err-genero"></span>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btn-submit">
+        <span class="btn-text">Reservar mi lugar</span>
+        <span class="btn-loader" hidden>Registrando…</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- ── PANTALLA 3: CONFIRMACIÓN ── -->
+  <section id="screen-confirm" class="screen">
+    <div class="confirm-card">
+      <div class="confirm-icon">✓</div>
+      <h2>¡Registro exitoso!</h2>
+      <p id="confirm-msg">Tu lugar ha sido reservado.</p>
+      <div class="confirm-details" id="confirm-details"></div>
+      <button class="btn-submit" id="btn-new">Registrar otra persona</button>
+    </div>
+  </section>
+
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>📋</span>
+        <h3>Confirma tu registro</h3>
+      </div>
+      <p class="modal-sub">Revisa tus datos antes de reservar</p>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn-cancel">Cancelar</button>
+        <button id="modal-confirm" class="btn-submit">Confirmar registro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+</body>
+</html>
